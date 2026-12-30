@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=DM+Sans:wght@400..700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --color-paper: #fdf8f2;
+  --color-linen: #f5ebe0;
+  --color-line: #e4d3c3;
+  --color-ink: #302019;
+  --color-copy: #594237;
+  --color-accent: #84583e;
+  --animate-reveal: reveal .65s ease-out both;
+  --animate-drawer: drawer-in .3s cubic-bezier(.22,1,.36,1) both;
+  --animate-intro-veil: intro-veil 2.9s ease both;
+  --animate-intro-brand: intro-brand 2.9s ease both;
+  --animate-intro-nail: intro-nail 2s cubic-bezier(.45,0,.35,1) both;
+}
+
+@property --trace-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-trace {
+  to {
+    --trace-angle: 360deg;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawer-in {
+  from { translate: 100% 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes intro-veil {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes intro-nail {
+  0% { opacity: 0; transform: rotateY(0deg) scale(1.12); }
+  18% { opacity: 1; }
+  58% { opacity: .88; }
+  100% { opacity: 0; transform: rotateY(360deg) scale(.18); }
+}
+
+@keyframes intro-brand {
+  0%, 38% { opacity: 0; transform: translateY(14px); }
+  66%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes carousel-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-trace {
+    --trace-color: #84583e;
+    --trace-peak: #302019;
+  }
+
+  .btn-trace:where(:not(.fixed):not(.absolute)) {
+    position: relative;
+  }
+
+  .btn-trace-light {
+    --trace-color: #f0c8aa;
+    --trace-peak: #fff8f0;
+  }
+
+  .btn-trace::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--trace-angle),
+      transparent 0deg 255deg,
+      var(--trace-color) 320deg,
+      var(--trace-peak) 348deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: border-trace 3.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-trace::before {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  .carousel-track {
+    animation: carousel-scroll 34s linear infinite;
+  }
+
+  .carousel-track:hover,
+  .carousel-track:focus-within,
+  .carousel-track[data-paused='true'] {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      animation: none;
+    }
+  }
+
+  .zoom-dialog::backdrop {
+    background: rgb(48 32 25 / 0.58);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .soft-dialog::backdrop {
+    background: rgb(48 32 25 / 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
